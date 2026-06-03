@@ -26,7 +26,7 @@
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
             padding: 35px 30px;
             width: 100%;
-            max-width: 500px;
+            max-width: 600px; /* 加寬以適應較長的工程題目 */
             box-sizing: border-box;
         }
 
@@ -207,21 +207,51 @@
 
         <!-- 第一題 -->
         <div class="question-card">
-            <p class="question-title">1. 台灣最高的山是哪一座？</p>
+            <p class="question-title">1. 在二行程大型船舶柴油主機中，「掃氣（Scavenging）」程序的主要目的為何？</p>
             <div class="options">
-                <label><input type="radio" name="q1" value="阿里山"> 阿里山</label>
-                <label><input type="radio" name="q1" value="玉山"> 玉山</label>
-                <label><input type="radio" name="q1" value="陽明山"> 陽明山</label>
+                <label><input type="radio" name="q1" value="A"> A) 降低氣缸與活塞的運轉溫度</label>
+                <label><input type="radio" name="q1" value="B"> B) 將新鮮空氣引入氣缸內，並順勢將燃燒後的廢氣排出</label>
+                <label><input type="radio" name="q1" value="C"> C) 提高高壓油泵的燃油噴射壓力</label>
             </div>
         </div>
 
         <!-- 第二題 -->
         <div class="question-card">
-            <p class="question-title">2. 水的三態中，固態稱為什麼？</p>
+            <p class="question-title">2. 關於船舶鍋爐系統中的「省煤器（Economizer）」，其主要功能是什麼？</p>
             <div class="options">
-                <label><input type="radio" name="q2" value="冰"> 冰</label>
-                <label><input type="radio" name="q2" value="水蒸氣"> 水蒸氣</label>
-                <label><input type="radio" name="q2" value="雲"> 雲</label>
+                <label><input type="radio" name="q2" value="A"> A) 利用主機排放的廢氣餘熱來加熱鍋爐給水，以提高熱效率</label>
+                <label><input type="radio" name="q2" value="B"> B) 降低過熱蒸汽的溫度，防止管路因高溫變形</label>
+                <label><input type="radio" name="q2" value="C"> C) 過濾並減少重油（HFO）燃燒前所含的雜質與水分</label>
+            </div>
+        </div>
+
+        <!-- 第三題 -->
+        <div class="question-card">
+            <p class="question-title">3. 操作船用離心式淨油機（Purifier）時，建立「水封（Sealing Water）」的主要作用為何？</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="A"> A) 降低待處理燃油或滑油的動態黏度</label>
+                <label><input type="radio" name="q3" value="B"> B) 封住出水口，防止淨化後的乾淨油液從重載液（水）排出口流失</label>
+                <label><input type="radio" name="q3" value="C"> C) 增加轉鼓內的配重，藉此提升分離時的離心力</label>
+            </div>
+        </div>
+
+        <!-- 第四題 -->
+        <div class="question-card">
+            <p class="question-title">4. 當船舶主機的潤滑油（滑油）系統不慎混入海水時，最明顯的物理特徵或變化是什麼？</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="A"> A) 滑油的閃火點（Flash Point）會急遽下降</label>
+                <label><input type="radio" name="q4" value="B"> B) 滑油黏度改變，且外觀呈現混濁的乳化現象（變成乳白色）</label>
+                <label><input type="radio" name="q4" value="C"> C) 滑油的總鹼值（TBN）會出現異常升高的情況</label>
+            </div>
+        </div>
+
+        <!-- 第五題 -->
+        <div class="question-card">
+            <p class="question-title">5. 考慮到需要輸送具備一定黏度的流體且必須提供穩定的流量，船舶主機的「主滑油泵」通常會優先選用下列哪一種型式的泵浦？</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="A"> A) 離心泵（Centrifugal Pump）</label>
+                <label><input type="radio" name="q5" value="B"> B) 齒輪泵（Gear Pump）</label>
+                <label><input type="radio" name="q5" value="C"> C) 噴射泵（Jet Pump）</label>
             </div>
         </div>
 
@@ -254,6 +284,9 @@
             const studentName = document.getElementById('studentName').value.trim();
             const q1Answer = document.querySelector('input[name="q1"]:checked');
             const q2Answer = document.querySelector('input[name="q2"]:checked');
+            const q3Answer = document.querySelector('input[name="q3"]:checked');
+            const q4Answer = document.querySelector('input[name="q4"]:checked');
+            const q5Answer = document.querySelector('input[name="q5"]:checked');
             const resultDisplay = document.getElementById('result-display');
 
             // 隱藏之前的警告與成績
@@ -268,19 +301,18 @@
             }
 
             // 檢查是否所有題目都作答了
-            if (!q1Answer || !q2Answer) {
+            if (!q1Answer || !q2Answer || !q3Answer || !q4Answer || !q5Answer) {
                 showWarning("還有題目沒有作答完畢，請檢查一下！ 🧐");
                 return;
             }
 
-            // 計算分數 (一題 50 分，滿分 100)
+            // 計算分數 (一題 20 分，滿分 100)
             let score = 0;
-            if (q1Answer.value === "玉山") {
-                score += 50;
-            }
-            if (q2Answer.value === "冰") {
-                score += 50;
-            }
+            if (q1Answer.value === "B") score += 20;
+            if (q2Answer.value === "A") score += 20;
+            if (q3Answer.value === "B") score += 20;
+            if (q4Answer.value === "B") score += 20;
+            if (q5Answer.value === "B") score += 20;
 
             const submitBtn = document.getElementById('submitBtn');
             const scriptURL = 'https://script.google.com/macros/s/AKfycbzoqDlG8tKmX-pv5VfFd16FeBK88Jn5ImqHtxsHV7NkzQfWLpatenWCKrLAAqmwLkE/exec';
@@ -314,14 +346,14 @@
                     resultDisplay.className = "score-high";
                     resultDisplay.innerHTML = `太棒了，<strong>${studentName}</strong>！<br>
                         <span class="score-highlight">100 分 💯</span>`;
-                } else if (score === 50) {
-                    resultDisplay.className = "score-low";
-                    resultDisplay.innerHTML = `不錯喔，<strong>${studentName}</strong>！再接再厲！<br>
-                        <span class="score-highlight">50 分 💪</span>`;
+                } else if (score >= 60) {
+                    resultDisplay.className = "score-high";
+                    resultDisplay.innerHTML = `不錯喔，<strong>${studentName}</strong>！及格了！<br>
+                        <span class="score-highlight">${score} 分 💪</span>`;
                 } else {
                     resultDisplay.className = "score-low";
                     resultDisplay.innerHTML = `加油，<strong>${studentName}</strong>！下次一定會更好！<br>
-                        <span class="score-highlight">0 分 💡</span>`;
+                        <span class="score-highlight">${score} 分 💡</span>`;
                 }
             } catch (error) {
                 console.error('上傳失敗:', error);
