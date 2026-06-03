@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>隨堂小測驗</title>
+    <style>
+        /* 整體網頁背景與字體設定 */
+        body {
+            font-family: 'Microsoft JhengHei', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* 測驗卡片主體設計 */
+        .quiz-container {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 35px 30px;
+            width: 100%;
+            max-width: 500px;
+            box-sizing: border-box;
+        }
+
+        /* 標題設計 */
+        h1 {
+            text-align: center;
+            color: #00838f;
+            font-size: 28px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        /* 警告訊息區塊 (取代原有的 alert) */
+        .warning-msg {
+            display: none;
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-align: center;
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* 輸入框區塊 */
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            color: #006064;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .input-group input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #80deea;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input[type="text"]:focus {
+            border-color: #00acc1;
+        }
+
+        /* 題目區塊 */
+        .question-card {
+            background-color: #f8fcfa;
+            border-left: 6px solid #66bb6a;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+
+        .question-title {
+            font-weight: bold;
+            color: #2e7d32;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        /* 選擇題選項排列 */
+        .options label {
+            display: block;
+            margin-bottom: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #444;
+            padding: 8px 10px;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+
+        .options label:hover {
+            background-color: #e8f5e9;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 12px;
+            accent-color: #66bb6a;
+            transform: scale(1.3);
+            cursor: pointer;
+        }
+
+        /* 按鈕設計 */
+        .submit-btn {
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            margin-top: 15px;
+            box-shadow: 0 4px 6px rgba(255, 152, 0, 0.3);
+        }
+
+        .submit-btn:hover {
+            background-color: #fb8c00;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* 成績顯示區塊 */
+        #result-display {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 20px;
+            line-height: 1.5;
+            animation: fadeIn 0.6s;
+        }
+
+        .score-high {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #81c784;
+        }
+
+        .score-low {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 2px solid #e57373;
+        }
+
+        .score-highlight {
+            font-size: 32px;
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* 簡單的淡入動畫 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>📝 隨堂小測驗</h1>
+
+        <!-- 提示訊息區塊 -->
+        <div id="warning-msg" class="warning-msg"></div>
+
+        <!-- 姓名輸入框 -->
+        <div class="input-group">
+            <label for="studentName">學生姓名：</label>
+            <input type="text" id="studentName" placeholder="請輸入你的名字...">
+        </div>
+
+        <!-- 第一題 -->
+        <div class="question-card">
+            <p class="question-title">1. 台灣最高的山是哪一座？</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="阿里山"> 阿里山</label>
+                <label><input type="radio" name="q1" value="玉山"> 玉山</label>
+                <label><input type="radio" name="q1" value="陽明山"> 陽明山</label>
+            </div>
+        </div>
+
+        <!-- 第二題 -->
+        <div class="question-card">
+            <p class="question-title">2. 水的三態中，固態稱為什麼？</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="冰"> 冰</label>
+                <label><input type="radio" name="q2" value="水蒸氣"> 水蒸氣</label>
+                <label><input type="radio" name="q2" value="雲"> 雲</label>
+            </div>
+        </div>
+
+        <!-- 送出按鈕 -->
+        <button id="submitBtn" class="submit-btn" onclick="calculateScore()">送出並看成績 ✨</button>
+
+        <!-- 成績顯示結果 -->
+        <div id="result-display"></div>
+    </div>
+
+    <!-- JavaScript 邏輯 -->
+    <script>
+        function showWarning(message) {
+            const warningElement = document.getElementById('warning-msg');
+            warningElement.textContent = message;
+            warningElement.style.display = 'block';
+            
+            // 讓每次點擊如果有錯都會重跑震動動畫
+            warningElement.style.animation = 'none';
+            warningElement.offsetHeight; /* 觸發 reflow */
+            warningElement.style.animation = 'shake 0.4s ease-in-out';
+        }
+
+        function hideWarning() {
+            document.getElementById('warning-msg').style.display = 'none';
+        }
+
+        async function calculateScore() {
+            // 取得姓名與選項的值
+            const studentName = document.getElementById('studentName').value.trim();
+            const q1Answer = document.querySelector('input[name="q1"]:checked');
+            const q2Answer = document.querySelector('input[name="q2"]:checked');
+            const resultDisplay = document.getElementById('result-display');
+
+            // 隱藏之前的警告與成績
+            hideWarning();
+            resultDisplay.style.display = 'none';
+
+            // 檢查是否填寫姓名
+            if (studentName === "") {
+                showWarning("同學，請記得輸入你的姓名喔！ ✏️");
+                document.getElementById('studentName').focus();
+                return;
+            }
+
+            // 檢查是否所有題目都作答了
+            if (!q1Answer || !q2Answer) {
+                showWarning("還有題目沒有作答完畢，請檢查一下！ 🧐");
+                return;
+            }
+
+            // 計算分數 (一題 50 分，滿分 100)
+            let score = 0;
+            if (q1Answer.value === "玉山") {
+                score += 50;
+            }
+            if (q2Answer.value === "冰") {
+                score += 50;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbzoqDlG8tKmX-pv5VfFd16FeBK88Jn5ImqHtxsHV7NkzQfWLpatenWCKrLAAqmwLkE/exec';
+
+            // 改變按鈕狀態，避免重複點擊
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.7';
+            submitBtn.style.cursor = 'not-allowed';
+            submitBtn.textContent = '成績上傳中... ⏳';
+
+            try {
+                // 將資料打包成表單格式 (適合 Google Apps Script)
+                const formData = new URLSearchParams();
+                formData.append('name', studentName);
+                formData.append('score', score);
+
+                // 發送 POST 請求到 Google Apps Script
+                await fetch(scriptURL, {
+                    method: 'POST',
+                    mode: 'no-cors', // 避免跨域 (CORS) 錯誤，讓資料順利傳送
+                    body: formData,
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    }
+                });
+
+                // 顯示成績與評語
+                resultDisplay.style.display = "block";
+                
+                if (score === 100) {
+                    resultDisplay.className = "score-high";
+                    resultDisplay.innerHTML = `太棒了，<strong>${studentName}</strong>！<br>
+                        <span class="score-highlight">100 分 💯</span>`;
+                } else if (score === 50) {
+                    resultDisplay.className = "score-low";
+                    resultDisplay.innerHTML = `不錯喔，<strong>${studentName}</strong>！再接再厲！<br>
+                        <span class="score-highlight">50 分 💪</span>`;
+                } else {
+                    resultDisplay.className = "score-low";
+                    resultDisplay.innerHTML = `加油，<strong>${studentName}</strong>！下次一定會更好！<br>
+                        <span class="score-highlight">0 分 💡</span>`;
+                }
+            } catch (error) {
+                console.error('上傳失敗:', error);
+                showWarning("成績上傳失敗，請檢查網路連線或稍後再試。 😢");
+            } finally {
+                // 恢復按鈕狀態
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+                submitBtn.style.cursor = 'pointer';
+                submitBtn.textContent = '送出並看成績 ✨';
+            }
+        }
+    </script>
+</body>
+</html>
